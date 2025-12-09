@@ -1,0 +1,116 @@
+/* Card mockup container */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card base */
+.card-mockup {
+  width: 380px;
+  height: 240px;
+  background: linear-gradient(135deg, 
+    var(--royal-gold) 0%, 
+    var(--gold-light) 50%, 
+    var(--royal-gold) 100%
+  );
+  border-radius: 24px;
+  position: relative;
+  box-shadow: 
+    0 25px 50px rgba(0,0,0,.24),
+    0 10px 20px rgba(212,175,55,.22);
+  transform: rotateY(-15deg) rotateX(8deg);
+  animation: cardFloat 4s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Card elements */
+.card-mockup::before {
+  content: '🎓';
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 2.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.2));
+}
+
+.card-chip {
+  position: absolute;
+  top: 80px;
+  left: 24px;
+  width: 45px;
+  height: 35px;
+  background: linear-gradient(135deg, #c0c0c0, #f0f0f0);
+  border-radius: 6px;
+}
+
+.card-number {
+  position: absolute;
+  bottom: 70px;
+  left: 24px;
+  color: var(--royal-blue);
+  font-weight: 700;
+  font-size: 1.2rem;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+}
+
+.card-name {
+  position: absolute;
+  bottom: 30px;
+  left: 24px;
+  color: var(--royal-blue);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.card-validity {
+  position: absolute;
+  bottom: 30px;
+  right: 24px;
+  color: var(--royal-blue);
+  font-weight: 600;
+  font-size: .85rem;
+  text-align: center;
+}
+
+/* Animation */
+@keyframes cardFloat {
+  0%, 100% { 
+    transform: rotateY(-15deg) rotateX(8deg) translateY(0);
+  }
+  50% { 
+    transform: rotateY(-15deg) rotateX(8deg) translateY(-15px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .card-mockup {
+    width: 320px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-mockup {
+    width: 300px;
+    height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-mockup {
+    width: 260px;
+    height: 160px;
+  }
+  .card-number {
+    font-size: 1rem;
+    bottom: 55px;
+  }
+  .card-name {
+    font-size: 0.8rem;
+  }
+}

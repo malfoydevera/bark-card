@@ -1,0 +1,347 @@
+/* ========= Page Background (banner-nu-dasma) =========
+   Put your image in /public as banner-nu-dasma.jpg
+   If your file uses a different extension, update the URL.
+*/
+.dashboard-bg {
+  min-height: 100vh;
+  background-image: url("/banner-nu-dasma.jpg"); /* ← change extension if needed */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Optional: if you ever want a soft overlay for readability
+.dashboard-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+*/
+
+
+/* ===============================================
+   Custom Navbar Background — #112A50
+   =============================================== */
+
+.navbar.custom-navbar {
+  background-color: #112A50 !important;
+  color: #ffffff !important;
+}
+
+/* Ensure text and links inside navbar are readable */
+.navbar.custom-navbar .nav-link,
+.navbar.custom-navbar .navbar-brand,
+.navbar.custom-navbar .dropdown-item,
+.navbar.custom-navbar .navbar-text {
+  color: #ffffff !important;
+}
+
+/* Hover and focus states for links */
+.navbar.custom-navbar .nav-link:hover,
+.navbar.custom-navbar .dropdown-item:hover {
+  color: #facc15 !important; /* gold accent hover */
+}
+
+/* Outline buttons inside navbar */
+.navbar.custom-navbar .btn-outline-secondary {
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.5);
+}
+.navbar.custom-navbar .btn-outline-secondary:hover {
+  background-color: rgba(255,255,255,0.15);
+  color: #facc15 !important;
+}
+
+/* Force navbar text back to dark */
+.navbar.bg-white,
+.navbar.bg-body,
+.navbar.bg-light {
+  color: #212529 !important;
+}
+
+.navbar.bg-white .nav-link,
+.navbar.bg-body .nav-link,
+.navbar.bg-light .nav-link,
+.navbar.bg-white .navbar-brand,
+.navbar.bg-white .dropdown-item {
+  color: #212529 !important;
+}
+
+.navbar .btn-outline-secondary {
+  color: #212529 !important;
+  border-color: rgba(0,0,0,0.25);
+}
+.navbar .btn-outline-secondary:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+
+
+
+/* ===============================================
+   Brand + Bootstrap Overrides (Option 1)
+   =============================================== */
+:root {
+  /* Keep your existing brand blue */
+  --brand-blue: #233FA2;
+  --brand-blue-rgb: 35,63,162;
+
+  /* Bootstrap overrides */
+  --bs-primary: var(--brand-blue);
+  --bs-primary-rgb: var(--brand-blue-rgb);
+  --bs-primary-bg-subtle: #E9ECFA;
+  --bs-primary-border-subtle: #C9D2F6;
+}
+
+/* Fix the card backgrounds */
+.card .bg-primary,
+.card .bg-primary.bg-gradient,
+.card.bg-primary {
+  background: var(--brand-blue) !important;
+  background: linear-gradient(135deg, var(--brand-blue), #1b317c) !important;
+  color: #fff;
+}
+
+/* If you previously had a decorative overlay on a custom hero,
+   keep it clean and solid */
+.account-overview::before { display: none; }
+
+/* Better contrast on text that sits over brand blue */
+.card.bg-primary .text-white-50,
+.card .bg-primary .text-white-50 {
+  color: rgba(255,255,255,.85) !important;
+}
+
+/* ===============================================
+   Button Borders Pack (tuned to brand blue)
+   =============================================== */
+   /* =========================
+   Quick Action Button Colors
+   ========================= */
+.qa-faq, .qa-support, .qa-deactivate, .qa-transactions {
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  border: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.qa-faq:hover, .qa-support:hover, .qa-deactivate:hover, .qa-transactions:hover {
+  transform: translateY(-2px);
+}
+
+/* 🟡 FAQs */
+.qa-faq {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  box-shadow: 0 4px 12px rgba(234,179,8,0.35);
+  
+}
+.qa-faq:hover {
+  box-shadow: 0 6px 20px rgba(234,179,8,0.45);
+}
+
+/* 🔵 Support */
+.qa-support {
+  background: linear-gradient(135deg, #233FA2, #1d4ed8);
+  box-shadow: 0 4px 12px rgba(29,78,216,0.35);
+  color: #fff !important;
+}
+.qa-support:hover {
+  box-shadow: 0 6px 20px rgba(29,78,216,0.45);
+}
+
+/* 🔴 Deactivate */
+.qa-deactivate {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 4px 12px rgba(220,38,38,0.35);
+  color: #fff !important;
+}
+.qa-deactivate:hover {
+  box-shadow: 0 6px 20px rgba(220,38,38,0.45);
+}
+
+/* 🟢 Transactions */
+.qa-transactions {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 4px 12px rgba(34,197,94,0.35);
+  color: #fff !important;
+}
+.qa-transactions:hover {
+  box-shadow: 0 6px 20px rgba(34,197,94,0.45);
+}
+
+
+/* Base helpers */
+.btn-lift{ transition: transform .15s ease, box-shadow .15s ease; }
+.btn-lift:hover{ transform: translateY(-1px); box-shadow: 0 .35rem .9rem rgba(0,0,0,.06); }
+
+/* Subtle 1px border + rounded */
+.btn-brd { border: 1px solid rgba(0,0,0,.12); border-radius: .75rem; background-color:#fff; }
+.btn-brd-sm { border-radius: .5rem; }
+.btn-brd-lg { border-radius: 1rem; }
+.btn-pill   { border-radius: 9999px; }
+
+/* Focus ring (keyboard) */
+.btn-brd:focus-visible,
+.btn-brd-dashed:focus-visible,
+.btn-brd-double:focus-visible,
+.btn-brd-gradient:focus-visible,
+.btn-brd-glow:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(35, 63, 162, .18); /* brand-blue ring */
+}
+
+/* Dashed border (uses chosen color) */
+.btn-brd-dashed {
+  --btn-brd-color: var(--brand-blue);
+  border: 2px dashed var(--btn-brd-color);
+  background-color: var(--bs-light); /* Change from hsl(var(--card)) */
+}
+.btn-brd-dashed:hover { border-style: solid; }
+
+/* Double border (outer + inner ring) */
+.btn-brd-double {
+  --btn-brd-color: var(--brand-blue);
+  position: relative;
+  border: 2px solid var(--btn-brd-color);
+  border-radius: .75rem;
+  background-color: #fff;
+  background-clip: padding-box;
+}
+.btn-brd-double::after {
+  content: "";
+  position: absolute;
+  inset: 4px; /* inner gap */
+  border: 2px solid hsla(var(--brand-500) / 0.35);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Gradient border (keeps interior white) */
+.btn-brd-gradient {
+  position: relative;
+  border: none;
+  border-radius: .75rem;
+  background: var(--btn-bg, #fff);
+  z-index: 0;
+}
+.btn-brd-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;                   /* border thickness */
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    var(--grad-a, hsl(var(--brand-500))),
+    var(--grad-b, hsl(var(--brand-600)))
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;   /* punch the center */
+  pointer-events: none;
+}
+
+/* Glow border (soft focus ring) */
+.btn-brd-glow {
+  --btn-brd-color: var(--brand-blue);
+  border: 1px solid var(--btn-brd-color);
+  background-color: #fff;
+  box-shadow:
+    0 0 0 .18rem rgba(35, 63, 162, .12),
+    0 .25rem .75rem rgba(0,0,0,.06);
+}
+
+/* Underline-only (linky) */
+.btn-brd-underline {
+  --btn-brd-color: var(--brand-blue);
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid var(--btn-brd-color);
+  border-radius: 0;
+}
+
+/* Color helpers (optional) */
+.is-primary  { --btn-brd-color: var(--brand-blue);  --grad-a: var(--brand-blue);  --grad-b: var(--brand-blue); }
+.is-success  { --btn-brd-color: var(--bs-success);  --grad-a: var(--bs-success);  --grad-b: #22c55e; }
+.is-danger   { --btn-brd-color: var(--bs-danger);   --grad-a: var(--bs-danger);   --grad-b: #f43f5e; }
+
+/* Keep white quick-action buttons crisp inside cards */
+.card .btn-light.btn-brd,
+.card .btn-light.btn-brd-dashed,
+.card .btn-light.btn-brd-double,
+.card .btn-light.btn-brd-gradient,
+.card .btn-light.btn-brd-glow {
+  background-color: var(--bs-light);
+  border-color: rgba(0,0,0,.12);
+  color: #212529;
+}
+
+/* Add hover states for buttons */
+.card .btn-light:hover {
+  background-color: var(--bs-light);
+  border-color: var(--brand-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+/* Keep primary buttons blue */
+.btn-primary {
+  background-color: var(--brand-blue) !important;
+  border-color: var(--brand-blue) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-blue) !important;
+  filter: brightness(90%);
+}
+
+/* ===============================================
+   Small niceties used in your layout
+   =============================================== */
+
+/* Make the subtle primary chip in the TX header match brand tints */
+.bg-primary-subtle { background-color: var(--bs-primary-bg-subtle) !important; }
+.border-primary-subtle { border-color: var(--bs-primary-border-subtle) !important; }
+
+/* Add new card hover effects */
+.card {
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+/* Add noise texture to brand colored elements */
+.bg-primary-subtle {
+  background: linear-gradient(135deg, 
+    hsl(var(--brand-50)), 
+    hsl(var(--brand-100))
+  ) !important;
+}
+
+/* Add focus styles */
+:where(a, button, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid hsl(var(--brand-500));
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:         222 47% 7%;
+    --bg-soft:    222 45% 9%;
+    --card:       222 41% 11%;
+    --muted:      220 9% 18%;
+    --border:     223 13% 22%;
+    --text:       210 40% 96%;
+    --text-dim:   215 16% 70%;
+  }
+}

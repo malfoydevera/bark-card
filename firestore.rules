@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'barkcard.adm1n@gmail.com'
+      );
+    }
+
+    function isValidStudentDomain() {
+      return request.auth != null && 
+        (request.auth.token.email.matches('.*@student-nudasma\\.online$') ||
+         request.auth.token.email == 'barkcard.adm1n@gmail.com');
+    }
+
+    // =============================
+    // USERS TABLE (Main user profiles)
+    // =============================
+    match /tbl_User/{userId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        request.auth.uid == userId
+      );
+      
+      allow write: if request.auth != null && (
+        isAdmin() || 
+        (request.auth.uid == userId && isValidStudentDomain())
+      );
+
+      // Special case for admin document
+      match /admin {
+        allow read, write: if isAdmin();
+      }
+
+      // CART subcollection
+      match /tbl_Cart/{cartId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ORDERS subcollection
+      match /tbl_UserOrder/{orderId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+
+        // ORDER DETAILS subcollection
+        match /tbl_UserOrderDetail/{detailId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId;
+        }
+      }
+
+      // NOTIFICATIONS subcollection
+      match /tbl_Notification/{notifId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // =============================
+    // INSTITUTIONS
+    // =============================
+    match /tbl_Institution/{institutionId} {
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin();
+    }
+
+    // =============================
+    // PRODUCT VARIANTS
+    // =============================
+    match /tbl_ProductVar/{varId} {
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin();
+    }
+
+    // =============================
+    // PRODUCTS
+    // =============================
+    match /tbl_Product/{productId} {
+      allow read: if true; // Publicly readable
+      allow write: if isAdmin();
+    }
+
+    // =============================
+    // STUDENTS (for future use)
+    // =============================
+    match /students/{studentId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        request.auth.uid == studentId
+      );
+      allow write: if isAdmin();
+    }
+
+    // =============================
+    // TRANSACTIONS
+    // =============================
+    match /tbl_Transactions/{transactionId} {
+      allow read: if request.auth != null && (
+        isAdmin() || 
+        resource.data.v_UserId == request.auth.uid
+      );
+      allow write: if isAdmin();
+    }
+
+    // =============================
+    // PASSWORD RESET TOKENS
+    // =============================
+    match /password_reset_tokens/{tokenId} {
+      // Only allow admins to create tokens for students (not admin)
+      allow create: if isAdmin() && 
+        request.resource.data.email != 'barkcard.adm1n@gmail.com' &&
+        request.resource.data.email.matches('.*@student-nudasma\\.online$');
+      
+      // Only admins can delete tokens
+      allow delete: if isAdmin();
+      
+      // Token can be read by anyone with the correct token ID
+      allow read: if true;
+      
+      // Token can only be used once and must be deleted after use
+      // Also verify it's for a student account
+      allow update: if (
+        // Token must exist and not be expired
+        resource.data.expires > request.time &&
+        // Can only update the 'used' field to true
+        request.resource.data.used == true &&
+        resource.data.used == false &&
+        // Must be a student email
+        resource.data.email.matches('.*@student-nudasma\\.online$')
+      );
+    }
+  }
+}

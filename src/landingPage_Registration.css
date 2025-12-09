@@ -1,0 +1,18 @@
+/* Full-page background for the registration screen */
+.registration-bg {
+  min-height: 100vh;
+  background-image: url("/banner-nu-dasma.jpg"); /* file in /public */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* nice effect */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional: subtle readable surface for content */
+.registration-surface {
+  /* tweak to taste */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(1px);
+}
